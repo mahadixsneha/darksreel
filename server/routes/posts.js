@@ -1,0 +1,16 @@
+const r = require('express').Router();
+const { postCtrl } = require('../controllers/index');
+const { protect } = require('../middleware/auth');
+const { uploadMedia } = require('../config/cloudinary');
+r.post('/', protect, uploadMedia.array('media', 10), postCtrl.create);
+r.get('/feed', protect, postCtrl.getFeed);
+r.get('/explore', protect, postCtrl.explore);
+r.get('/saved', protect, postCtrl.getSaved);
+r.get('/:id', protect, postCtrl.getOne);
+r.post('/:id/like', protect, postCtrl.like);
+r.post('/:id/comment', protect, postCtrl.comment);
+r.delete('/:id/comment/:commentId', protect, postCtrl.deleteComment);
+r.post('/:id/save', protect, postCtrl.save);
+r.put('/:id', protect, postCtrl.update);
+r.delete('/:id', protect, postCtrl.delete);
+module.exports = r;

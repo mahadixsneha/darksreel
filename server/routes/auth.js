@@ -1,0 +1,12 @@
+const r = require('express').Router();
+const c = require('../controllers/authController');
+const { protect } = require('../middleware/auth');
+r.post('/register', c.register);
+r.post('/login', c.login);
+r.post('/logout', protect, c.logout);
+r.post('/verify-email', protect, c.verifyEmail);
+r.post('/resend-otp', protect, c.resendOTP);
+r.post('/forgot-password', c.forgotPassword);
+r.put('/reset-password/:token', c.resetPassword);
+r.get('/me', protect, c.getMe);
+module.exports = r;

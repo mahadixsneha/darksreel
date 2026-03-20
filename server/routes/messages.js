@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const { msgCtrl } = require('../controllers/index');
+const { protect } = require('../middleware/auth');
+const { uploadImage } = require('../config/cloudinary');
+r.get('/conversations', protect, msgCtrl.getConversations);
+r.get('/conversations/:userId/get-or-create', protect, msgCtrl.getOrCreate);
+r.get('/:convId', protect, msgCtrl.getMessages);
+r.post('/:convId', protect, uploadImage.single('image'), msgCtrl.send);
+r.put('/:convId/read', protect, msgCtrl.markRead);
+module.exports = r;

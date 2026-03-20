@@ -1,0 +1,15 @@
+const r = require('express').Router();
+const { userCtrl } = require('../controllers/index');
+const { protect, optionalAuth } = require('../middleware/auth');
+const { uploadMedia } = require('../config/cloudinary');
+const up = uploadMedia.fields([{ name: 'avatar', maxCount: 1 }, { name: 'coverImage', maxCount: 1 }]);
+r.get('/search', protect, userCtrl.search);
+r.get('/suggestions', protect, userCtrl.suggestions);
+r.put('/profile', protect, up, userCtrl.updateProfile);
+r.put('/change-password', protect, userCtrl.changePassword);
+r.get('/:username', optionalAuth, userCtrl.getProfile);
+r.get('/:username/posts', optionalAuth, userCtrl.getUserPosts);
+r.post('/:id/follow', protect, userCtrl.follow);
+r.post('/:id/accept-follow', protect, userCtrl.acceptFollow);
+r.post('/:id/block', protect, userCtrl.block);
+module.exports = r;
